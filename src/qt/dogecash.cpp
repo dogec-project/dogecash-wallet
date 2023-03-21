@@ -482,7 +482,6 @@ void BitcoinApplication::initializeResult(int retval)
     returnValue = retval ? 0 : 1;
     if (retval) {
 #ifdef ENABLE_WALLET
-        PaymentServer::LoadRootCAs();
         paymentServer->setOptionsModel(optionsModel);
 #endif
 
@@ -497,8 +496,6 @@ void BitcoinApplication::initializeResult(int retval)
             window->addWallet(DOGECGUI::DEFAULT_WALLET, walletModel);
             window->setCurrentWallet(DOGECGUI::DEFAULT_WALLET);
 
-            connect(walletModel, &WalletModel::coinsSent,
-                    paymentServer, &PaymentServer::fetchPaymentACK);
         }
 #endif
 
