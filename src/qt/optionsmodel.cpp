@@ -28,7 +28,7 @@
 #include "wallet/walletdb.h"
 #endif
 
-#include <QNetworkProxy>
+#include <QDebug>
 #include <QStringList>
 
 OptionsModel::OptionsModel(QObject* parent) : QAbstractListModel(parent)
@@ -478,78 +478,6 @@ void OptionsModel::setDisplayUnit(const QVariant& value)
         settings.setValue("nDisplayUnit", nDisplayUnit);
         Q_EMIT displayUnitChanged(nDisplayUnit);
     }
-}
-
-/* Update StakeSplitThreshold's value in wallet */
-void OptionsModel::setStakeSplitThreshold(const CAmount nStakeSplitThreshold)
-{
-    if (pwalletMain && pwalletMain->nStakeSplitThreshold != nStakeSplitThreshold) {
-        CWalletDB walletdb(pwalletMain->GetDBHandle());
-        LOCK(pwalletMain->cs_wallet);
-        {
-            pwalletMain->nStakeSplitThreshold = nStakeSplitThreshold;
-            walletdb.WriteStakeSplitThreshold(nStakeSplitThreshold);
-        }
-    }
-}
-
-/* returns default minimum value for stake split threshold as doulbe */
-double OptionsModel::getSSTMinimum() const
-{
-    return static_cast<double>(CWallet::minStakeSplitThreshold / COIN);
-}
-
-/* Verify that StakeSplitThreshold's value is either 0 or above the min. Else reset */
-bool OptionsModel::isSSTValid()
-{
-    if (pwalletMain && pwalletMain->nStakeSplitThreshold &&
-            pwalletMain->nStakeSplitThreshold < CWallet::minStakeSplitThreshold) {
-        setStakeSplitThreshold(CWallet::minStakeSplitThreshold);
-        return false;
-    }
-    return true;
-}
-
-/* Update Custom Fee value in wallet */
-void OptionsModel::setUseCustomFee(bool fUse)
-{
-    if (pwalletMain && pwalletMain->fUseCustomFee != fUse) {
-        CWalletDB walletdb(pwalletMain->GetDBHandle());
-        {
-            LOCK(pwalletMain->cs_wallet);
-            pwalletMain->fUseCustomFee = fUse;
-            walletdb.WriteUseCustomFee(fUse);
-        }
-    }
-}
-
-void OptionsModel::setCustomFeeValue(const CAmount& value)
-{
-    if (pwalletMain && pwalletMain->nCustomFee != value) {
-        CWalletDB walletdb(pwalletMain->GetDBHandle());
-        {
-            LOCK(pwalletMain->cs_wallet);
-            pwalletMain->nCustomFee = value;
-            walletdb.WriteCustomFeeValue(value);
-        }
-    }
-}
-
-bool OptionsModel::getProxySettings(QNetworkProxy& proxy) const
-{
-    // Directly query current base proxy, because
-    // GUI settings can be overridden with -proxy.
-    proxyType curProxy;
-    if (GetProxy(NET_IPV4, curProxy)) {
-        proxy.setType(QNetworkProxy::Socks5Proxy);
-        proxy.setHostName(QString::fromStdString(curProxy.proxy.ToStringIP()));
-        proxy.setPort(curProxy.proxy.GetPort());
-
-        return true;
-    } else
-        proxy.setType(QNetworkProxy::NoProxy);
-
-    return false;
 }
 
 void OptionsModel::setRestartRequired(bool fRequired)
