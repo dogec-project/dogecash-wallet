@@ -9,7 +9,7 @@ TEST_QT_MOC_CPP = qt/test/moc_uritests.cpp
 TEST_QT_H = \
   qt/test/uritests.h
 
-qt_test_test_pivx_qt_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BITCOIN_QT_INCLUDES) \
+qt_test_test_dogecash_qt_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BITCOIN_QT_INCLUDES) \
   $(QT_INCLUDES) $(QT_TEST_INCLUDES)
 
 qt_test_test_dogecash_qt_SOURCES = \
