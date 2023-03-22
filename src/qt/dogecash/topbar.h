@@ -8,6 +8,7 @@
 #define TOPBAR_H
 
 #include <QWidget>
+#include "qt/askpassphrasedialog.h"
 #include "qt/dogecash/pwidget.h"
 #include "qt/dogecash/lockunlock.h"
 #include "amount.h"
