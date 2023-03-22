@@ -270,6 +270,7 @@ BITCOIN_QT_H = \
   qt/dogecash/settings/settingsfaqwidget.h \
   qt/dogecash/settings/settingsinformationwidget.h \
   qt/dogecash/settings/settingsmainoptionswidget.h \
+  qt/dogecash/settings/settingsmultisendwidget.h \
   qt/dogecash/settings/settingssignmessagewidgets.h \
   qt/dogecash/settings/settingswalletoptionswidget.h \
   qt/dogecash/settings/settingswalletrepairwidget.h \
@@ -626,6 +627,7 @@ BITCOIN_QT_WALLET_CPP = \
   qt/dogecash/settings/settingsfaqwidget.cpp \
   qt/dogecash/settings/settingsinformationwidget.cpp \
   qt/dogecash/settings/settingsmainoptionswidget.cpp \
+  qt/dogecash/settings/settingsmultisendwidget.cpp \
   qt/dogecash/settings/settingssignmessagewidgets.cpp \
   qt/dogecash/settings/settingswalletoptionswidget.cpp \
   qt/dogecash/settings/settingswalletrepairwidget.cpp \
