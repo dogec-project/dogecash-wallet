@@ -23,8 +23,6 @@
 #include "wallet/wallet.h"
 #endif // ENABLE_WALLET
 
-#include <univalue.h>
-
 #ifdef ENABLE_WALLET
 #include <db_cxx.h>
 #endif
@@ -110,8 +108,6 @@ public:
         return new QtRPCTimerBase(func, millis);
     }
 };
-
-#include "rpcconsole.moc"
 
 /**
  * Split shell command line into a list of arguments. Aims to emulate \c bash and friends.
