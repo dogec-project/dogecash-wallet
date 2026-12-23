@@ -28,7 +28,7 @@ Stake DOGEC, run a masternode and exchange to USDT or fiat from one desktop wall
 
 > Free, open source and self-custodial: your keys stay in wallet.dat on your own computer.
 
-## What DogeCash Wallet does for DOGEC holders
+## What DogeCash Wallet does for DOGEC holders?
 
 DogeCash Wallet is the DogeCash Core desktop wallet: a Qt full-node wallet for the DOGEC network, built for Windows, macOS and Linux. It keeps your keys in wallet.dat on your own computer, with no account, no email and no custodian. The wallet syncs the DOGEC chain itself, shows sync progress and block height in the status bar, and checks wallet.dat integrity on launch.
 
